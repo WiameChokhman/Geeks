@@ -1,0 +1,14 @@
+[
+  {
+    "status": "processing",
+    "policy": "Your order is being prepared. Please wait until it is shipped."
+  },
+  {
+    "status": "shipped",
+    "policy": "Your order has been shipped. Track your package using the tracking information."
+  },
+  {
+    "status": "delivered",
+    "policy": "Your order has been delivered. Contact support if you have not received it."
+  }
+]
