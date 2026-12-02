@@ -1,0 +1,12 @@
+{
+  "name": "exercise-3",
+  "version": "1.0.0",
+  "description": "API CRUD Books avec Express Router",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

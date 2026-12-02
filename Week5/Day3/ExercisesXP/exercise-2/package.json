@@ -1,0 +1,12 @@
+{
+  "name": "exercise-2",
+  "version": "1.0.0",
+  "description": "API CRUD To-do avec Express Router",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
