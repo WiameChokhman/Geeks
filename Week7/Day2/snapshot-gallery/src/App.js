@@ -1,3 +1,10 @@
+/**
+ * NOTE : Au lieu d'utiliser l'API Pexels (qui nécessite une clé API privée),
+ * cette application utilise l'API publique et gratuite de Wikimedia Commons
+ * (avec support optionnel de l'API Pixabay via .env).
+ * Aucune authentification ni clé API n'est requise pour afficher les images.
+ */
+
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import PhotoContextProvider from './context/PhotoContext';
