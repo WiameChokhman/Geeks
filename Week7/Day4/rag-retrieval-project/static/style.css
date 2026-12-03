@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5f9; color: #172033; font: 16px/1.6 Arial, sans-serif; }
+.container { width: min(900px, 92%); margin: 48px auto; }
+header, form, .panel { background: white; border: 1px solid #e2e7ef; border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+.eyebrow { color: #5268bd; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+h1 { margin: 4px 0; font-size: 32px; }
+h2 { margin-top: 0; font-size: 20px; }
+.muted, footer { color: #687386; }
+label { display: block; font-weight: bold; margin-bottom: 8px; }
+textarea { width: 100%; min-height: 100px; padding: 13px; border: 1px solid #ccd4e0; border-radius: 9px; font: inherit; resize: vertical; }
+button { margin-top: 12px; border: 0; border-radius: 9px; padding: 12px 20px; background: #4058b8; color: white; font-weight: bold; cursor: pointer; }
+button:hover { background: #30469c; }
+.answer { white-space: pre-wrap; }
+.status { color: #16764b; font-weight: bold; }
+.source { border-top: 1px solid #e7ebf1; padding: 15px 0; }
+.source-head { display: flex; justify-content: space-between; gap: 12px; }
+.source-head span, small { color: #687386; font-size: 12px; }
+.source p { margin: 8px 0; }
+pre { overflow-x: auto; background: #f5f7fa; padding: 12px; border-radius: 8px; }
+footer { text-align: center; font-size: 12px; padding: 12px; }

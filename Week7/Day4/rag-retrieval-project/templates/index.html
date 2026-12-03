@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Support Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">RAG · RETRIEVAL · EVIDENCE</p>
+      <h1>Store Support Assistant</h1>
+      <p class="muted">Posez une question sur les retours, remboursements et livraisons.</p>
+    </header>
+    <form method="post" action="/ask">
+      <label for="question">Votre question</label>
+      <textarea id="question" name="question" required placeholder="Ex. How long do I have to start a return request?">{{ question or '' }}</textarea>
+      <button type="submit">Envoyer la question</button>
+    </form>
+
+    {% if answer %}
+    <section class="panel">
+      <h2>Réponse</h2>
+      <p class="answer">{{ answer | safe }}</p>
+      {% if validation %}
+      <p class="status">Vérification des citations : {{ "OK" if validation.valid_membership else "Source inconnue" }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if order %}
+    <section class="panel">
+      <h2>Données de la commande</h2>
+      <pre>{{ order | tojson(indent=2) }}</pre>
+    </section>
+    {% endif %}
+
+    {% if matches is defined %}
+    <section class="panel">
+      <h2>Passages récupérés (Retrieval)</h2>
+      {% for item in matches %}
+      <article class="source">
+        <div class="source-head">
+          <strong>{{ item.title }}</strong>
+          <span>score {{ item.keyword_score }}</span>
+        </div>
+        <small>{{ item.section }} · {{ item.source_id }}</small>
+        <p>{{ item.content }}</p>
+        <small>Mots correspondants : {{ item.matched_terms | join(", ") }}</small>
+      </article>
+      {% else %}
+      <p>Aucun passage pertinent trouvé.</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+    <footer>Démo pédagogique — politiques fictives, données de commande simulées.</footer>
+  </main>
+</body>
+</html>

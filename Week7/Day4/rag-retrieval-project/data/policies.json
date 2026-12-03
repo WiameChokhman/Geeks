@@ -1,0 +1,22 @@
+[
+  {
+    "section": "returns",
+    "title": "Return window and eligibility",
+    "content": "Customers may start a return request within 14 days after delivery. The item must be unused, in its original packaging, and accompanied by proof of purchase."
+  },
+  {
+    "section": "refunds",
+    "title": "Refund processing",
+    "content": "After a return is approved and the returned item is received and inspected, the refund is processed to the original payment method within 5 to 10 business days."
+  },
+  {
+    "section": "damaged_items",
+    "title": "Damaged item claims",
+    "content": "If an item arrives damaged, contact support within 48 hours of delivery and provide clear photos of the damaged item and its packaging."
+  },
+  {
+    "section": "delayed_delivery",
+    "title": "Delayed delivery support",
+    "content": "If tracking has not updated for 5 business days, contact customer support with your order number. Support will investigate the shipment. This policy does not guarantee a delivery date."
+  }
+]
