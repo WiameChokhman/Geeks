@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+  <h1 class="text-xl font-bold mb-4">Ajouter un Auteur</h1>
+  <form action="/authors" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nom complet *</label>
+      <input type="text" name="name" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Nationalité *</label>
+      <input type="text" name="nationality" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Année de naissance *</label>
+      <input type="number" name="birthYear" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+    <div class="flex justify-end gap-3 pt-2">
+      <a href="/authors" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700">Annuler</a>
+      <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

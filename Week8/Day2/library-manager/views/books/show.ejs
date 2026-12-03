@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+  <span class="text-xs font-semibold px-2.5 py-1 rounded bg-indigo-100 text-indigo-700"><%= book.category %></span>
+  <h1 class="text-2xl font-bold mt-3"><%= book.title %></h1>
+  <p class="text-slate-500 text-sm mt-1">Publié en <%= book.publishedYear %> • <%= book.copiesAvailable %> exemplaires disponibles</p>
+
+  <div class="mt-6">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Auteur(s)</h2>
+    <ul class="mt-2 space-y-2">
+      <% book.authors.forEach(author => { %>
+        <li class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
+          <span class="font-medium"><%= author.name %></span>
+          <span class="text-sm text-slate-500"><%= author.nationality %> (<%= author.birthYear %>)</span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+    <a href="/books" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">← Retour</a>
+    <a href="/books/<%= book._id %>/edit" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-sm">Modifier</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

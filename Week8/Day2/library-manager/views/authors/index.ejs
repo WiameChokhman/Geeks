@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold">Liste des Auteurs</h1>
+  <a href="/authors/new" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">+ Ajouter un Auteur</a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-slate-100 border-b border-slate-200 text-sm text-slate-600">
+        <th class="p-4">Nom</th>
+        <th class="p-4">Nationalité</th>
+        <th class="p-4">Année de naissance</th>
+        <th class="p-4">Livres associés</th>
+        <th class="p-4 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 text-sm">
+      <% authors.forEach(author => { %>
+        <tr>
+          <td class="p-4 font-semibold"><%= author.name %></td>
+          <td class="p-4"><%= author.nationality %></td>
+          <td class="p-4"><%= author.birthYear %></td>
+          <td class="p-4"><%= author.books.map(b => b.title).join(', ') || 'Aucun' %></td>
+          <td class="p-4 text-right">
+            <form action="/authors/<%= author._id %>?_method=DELETE" method="POST" class="delete-form inline">
+              <button type="submit" class="text-red-600 hover:underline">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<h1 class="text-2xl font-bold mb-6">Tableau de bord & Statistiques</h1>
+
+<!-- Cartes KPI -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <p class="text-sm text-slate-500 font-medium">Total des Titres</p>
+    <p class="text-3xl font-bold text-indigo-600 mt-1"><%= totalBooks %></p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <p class="text-sm text-slate-500 font-medium">Exemplaires en Stock</p>
+    <p class="text-3xl font-bold text-emerald-600 mt-1"><%= totalCopies %></p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <p class="text-sm text-slate-500 font-medium">Auteurs Enregistrés</p>
+    <p class="text-3xl font-bold text-amber-600 mt-1"><%= totalAuthors %></p>
+  </div>
+</div>
+
+<!-- Graphiques -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <h2 class="text-lg font-semibold mb-4">Livres par Catégorie</h2>
+    <canvas id="categoryChart"></canvas>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <h2 class="text-lg font-semibold mb-4">Top Auteurs (Nombre de livres)</h2>
+    <canvas id="authorChart"></canvas>
+  </div>
+</div>
+
+<script type="application/json" id="category-stats-data"><%- JSON.stringify(categoryStats) %></script>
+<script type="application/json" id="top-authors-data"><%- JSON.stringify(topAuthors) %></script>
+
+<script>
+  const categoryStats = JSON.parse(document.getElementById('category-stats-data').textContent);
+  const topAuthors = JSON.parse(document.getElementById('top-authors-data').textContent);
+
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: categoryStats.map(c => c._id),
+      datasets: [{
+        data: categoryStats.map(c => c.bookCount),
+        backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('authorChart'), {
+    type: 'bar',
+    data: {
+      labels: topAuthors.map(a => a.name),
+      datasets: [{
+        label: 'Livres écrits',
+        data: topAuthors.map(a => a.bookCount),
+        backgroundColor: '#4f46e5',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+</script>
+
+<%- include('partials/footer') %>

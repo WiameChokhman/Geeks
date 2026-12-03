@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+  <h1 class="text-xl font-bold mb-4">Modifier le Livre</h1>
+  <form action="/books/<%= book._id %>?_method=PUT" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Titre *</label>
+      <input type="text" name="title" value="<%= book.title %>" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Catégorie *</label>
+      <select name="category" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        <% ['Science-Fiction', 'Roman', 'Informatique', 'Histoire', 'Philosophie'].forEach(cat => { %>
+          <option value="<%= cat %>" <%= book.category === cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Année *</label>
+        <input type="number" name="publishedYear" value="<%= book.publishedYear %>" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Exemplaires *</label>
+        <input type="number" name="copiesAvailable" value="<%= book.copiesAvailable %>" min="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Auteur(s) *</label>
+      <select name="authors" multiple required class="w-full border border-slate-300 rounded-lg px-3 py-2 h-32">
+        <% authors.forEach(author => { %>
+          <% const isSelected = book.authors.some(id => id.toString() === author._id.toString()); %>
+          <option value="<%= author._id %>" <%= isSelected ? 'selected' : '' %>><%= author.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <a href="/books" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700">Annuler</a>
+      <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700">Mettre à jour</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+  <h1 class="text-xl font-bold mb-4">Ajouter un Nouveau Livre</h1>
+  <form action="/books" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Titre *</label>
+      <input type="text" name="title" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Catégorie *</label>
+      <select name="category" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        <option value="Science-Fiction">Science-Fiction</option>
+        <option value="Roman">Roman</option>
+        <option value="Informatique">Informatique</option>
+        <option value="Histoire">Histoire</option>
+        <option value="Philosophie">Philosophie</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Année de publication *</label>
+        <input type="number" name="publishedYear" required value="2024" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Exemplaires *</label>
+        <input type="number" name="copiesAvailable" required min="0" value="1" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Auteur(s) * (Maintenir Ctrl/Cmd pour sélection multiple)</label>
+      <select name="authors" multiple required class="w-full border border-slate-300 rounded-lg px-3 py-2 h-32">
+        <% authors.forEach(author => { %>
+          <option value="<%= author._id %>"><%= author.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <a href="/books" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700">Annuler</a>
+      <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
