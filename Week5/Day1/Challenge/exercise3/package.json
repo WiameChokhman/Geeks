@@ -1,0 +1,9 @@
+{
+  "name": "exercise3-date",
+  "version": "1.0.0",
+  "description": "Calculate time remaining until the next holiday",
+  "main": "script.js",
+  "dependencies": {
+    "date-holidays": "^3.26.5"
+  }
+}

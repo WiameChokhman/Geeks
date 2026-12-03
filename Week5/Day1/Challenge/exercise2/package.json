@@ -1,0 +1,9 @@
+{
+  "name": "exercise2-date",
+  "version": "1.0.0",
+  "description": "Calculate minutes lived from birthdate",
+  "main": "script.js",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}
