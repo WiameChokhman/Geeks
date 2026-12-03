@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🧠 Node.js Quiz Game</h1>
+            <p>Test your knowledge of Node.js and Express!</p>
+        </header>
+
+        <!-- Quiz information -->
+        <div class="quiz-info">
+            <span id="progress">Question 1 / 10</span>
+            <span id="score">Score: 0</span>
+            <span id="timer">⏱ 20s</span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <!-- Question -->
+        <div id="quiz-area">
+            <h2 id="question">Loading question...</h2>
+
+            <div id="answers" class="answers"></div>
+
+            <div id="feedback"></div>
+
+            <button id="submit-btn" disabled>
+                Submit Answer
+            </button>
+
+            <button id="next-btn" hidden>
+                Next Question →
+            </button>
+        </div>
+
+        <!-- Final result -->
+        <div id="result-area" hidden>
+            <h2>🎉 Quiz Completed!</h2>
+            <p id="final-score"></p>
+            <p id="final-message"></p>
+            <button id="restart-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
