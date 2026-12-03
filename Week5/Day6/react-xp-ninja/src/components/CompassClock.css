@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.compass-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #26292e;
+  overflow: hidden;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* Année en haut à gauche */
+.year-display {
+  position: absolute;
+  top: 28px;
+  left: 36px;
+  color: #ffffff;
+  font-size: 2.3rem;
+  font-weight: 400;
+  z-index: 10;
+}
+
+.year-display span {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  margin-left: 6px;
+}
+
+/* Mois en bas à droite */
+.month-bottom-right {
+  position: absolute;
+  bottom: 28px;
+  right: 36px;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 400;
+  z-index: 10;
+}
+
+/* Centre de la boussole */
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+/* Anneaux en rotation */
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Éléments individuels sur chaque rayon */
+.ring-item {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  transform-origin: 0 50%;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #8c919b;
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+
+/* Valeur active alignée sur la ligne horizontale de lecture */
+.ring-item.active {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
